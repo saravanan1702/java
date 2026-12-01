@@ -1,0 +1,29 @@
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra --strict-markers"
+markers = [
+    "redis: needs a reachable Redis server (skipped if unavailable)",
+    "postgres: needs a reachable PostgreSQL server (skipped if unavailable)",
+]
+filterwarnings = [
+    "error::sqlalchemy.exc.SAWarning",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+ignore = [
+    "S101",   # assert is fine in tests
+    "B008",   # FastAPI Depends() in defaults is idiomatic
+    "UP047",  # TypeVar generics are fine; keeps older-tooling compatibility
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S107", "S311", "E501"]
+"migrations/**" = ["E501"]

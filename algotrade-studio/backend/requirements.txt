@@ -1,0 +1,17 @@
+# Runtime dependencies. Pure-Python / wheel-only so it installs cleanly on Windows
+# (no TA-Lib C library needed: indicators are implemented with pandas/numpy in Phase 2).
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+pydantic>=2.8,<3
+pydantic-settings>=2.7,<3
+sqlalchemy>=2.0.30,<2.1
+alembic>=1.13,<2
+psycopg[binary]>=3.2,<4
+pandas>=2.2,<3
+numpy>=1.26,<3
+alpaca-py>=0.40,<1
+argon2-cffi>=23.1
+PyJWT>=2.9,<3
+cryptography>=43
+redis>=5,<7
+httpx>=0.27,<1
