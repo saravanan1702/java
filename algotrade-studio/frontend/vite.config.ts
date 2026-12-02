@@ -12,8 +12,9 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: { alias: { "@": path.resolve(__dirname, "src") } },
   server: {
-    host: "127.0.0.1",
-    port: 5173,
+    host: "localhost",
+    port: 3000,
+    strictPort: true,
     proxy: {
       "/api": { target: backend, changeOrigin: false },
       "/ws": { target: backend.replace(/^http/, "ws"), ws: true, changeOrigin: false },

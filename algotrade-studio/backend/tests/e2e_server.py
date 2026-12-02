@@ -88,7 +88,7 @@ def build() -> object:
         jwt_secret=os.environ["ALGO_JWT_SECRET"],
         encryption_key=os.environ["ALGO_ENCRYPTION_KEY"],
         allowed_hosts=["localhost", "127.0.0.1"],
-        cors_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+        cors_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
         rate_limit_auth_per_minute=1000,
     )  # type: ignore[arg-type]
     world = FakeWorld()

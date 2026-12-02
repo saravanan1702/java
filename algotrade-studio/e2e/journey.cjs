@@ -1,7 +1,7 @@
 // AlgoTrade Studio browser journey (Playwright). Not part of the app; verifies the UI end to end.
 //
 // Prerequisites: `npm i -D playwright && npx playwright install chromium` (or any existing Playwright),
-// the frontend dev server on :5173 and a backend on :8000 with a FRESH database (it creates the account).
+// the frontend dev server on :3000 and a backend on :8000 with a FRESH database (it creates the account).
 //
 //   MODE=a  real backend + real provider. Dummy keys are saved, so verification is expected to FAIL
 //           honestly and Live Market is expected to show an error state (no chart, no data).
@@ -14,7 +14,7 @@ const { chromium } = require("playwright");
 const fs = require("fs");
 
 const MODE = process.env.MODE || "a";
-const BASE = "http://127.0.0.1:5173";
+const BASE = "http://localhost:3000";
 const OUT = process.env.OUT || "./e2e-shots";
 fs.mkdirSync(OUT, { recursive: true });
 const PASSWORD = "Correct-Horse-9-Battery";

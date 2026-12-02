@@ -41,7 +41,7 @@ scripts/setup.sh
 scripts/dev.sh
 ```
 
-Open <http://127.0.0.1:5173>. The first visit asks you to create your account; then:
+Open <http://localhost:3000>. The first visit asks you to create your account; then:
 
 1. **API Configuration** → paste your Alpaca **paper** key ID and secret → *Save* → *Verify with provider*.
    Verify reports separately whether the trading API and the market-data API accept your keys.

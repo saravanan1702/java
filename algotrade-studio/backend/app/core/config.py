@@ -54,7 +54,14 @@ class Settings(BaseSettings):
     redis_url: str | None = None
 
     # ---- HTTP security -------------------------------------------------------
-    cors_origins: CsvList = Field(default_factory=lambda: ["http://localhost:5173", "http://127.0.0.1:5173"])
+    cors_origins: CsvList = Field(
+        default_factory=lambda: [
+            "http://localhost:3000",
+            "http://127.0.0.1:3000",
+            "http://localhost:5173",
+            "http://127.0.0.1:5173",
+        ]
+    )
     allowed_hosts: CsvList = Field(default_factory=lambda: ["localhost", "127.0.0.1"])
     registration_open: bool = False
     login_max_failures: int = Field(default=5, ge=1)

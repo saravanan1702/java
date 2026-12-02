@@ -149,3 +149,11 @@ def test_csv_env_parsing(monkeypatch, tmp_path):
     assert s.cors_origins == ["http://a.example", "http://b.example"]
     assert s.allowed_hosts == ["localhost", "127.0.0.1"]
     assert s.redis_url is None
+
+
+def test_default_cors_origins_cover_the_dev_server_on_port_3000(monkeypatch):
+    """`scripts/dev` serves the UI on http://localhost:3000; the API must accept that origin by default."""
+    monkeypatch.delenv("ALGO_CORS_ORIGINS", raising=False)
+    s = Settings(_env_file=None, jwt_secret="z" * 40, encryption_key=Fernet.generate_key().decode())
+    assert "http://localhost:3000" in s.cors_origins and "http://127.0.0.1:3000" in s.cors_origins
+    assert "*" not in s.cors_origins
